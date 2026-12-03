@@ -38,10 +38,18 @@ Open the link it returns and sign in on the platform's own screen.
 
 ## Headless runs
 
-For runs where nobody can sign in, send a PaidSync API key in a header, never in the URL, where it would end up in logs:
+Prefer the OAuth sign-in above. For runs where nobody can sign in, keep a PaidSync API key in an environment variable and name it in a project `.mcp.json`, so Claude Code expands it when it connects and the key never lands in the URL, the file or your shell history:
 
-```bash
-claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp --header "Authorization: Bearer $PAIDSYNC_API_KEY"
+```json
+{
+  "mcpServers": {
+    "paidsync": {
+      "type": "http",
+      "url": "https://mcp.paidsync.ai/mcp",
+      "headers": { "Authorization": "Bearer ${PAIDSYNC_API_KEY}" }
+    }
+  }
+}
 ```
 
 Applying a change to Google Ads still requires the OAuth sign-in. On other platforms a key can apply changes too, so treat it like a password and prefer OAuth.

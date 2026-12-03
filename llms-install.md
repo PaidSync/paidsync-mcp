@@ -17,7 +17,7 @@ PaidSync's hosted MCP server: 630+ tools across 14 platforms (Google Ads, Meta, 
 - **Windsurf:** the same entry with `serverUrl` in `~/.codeium/windsurf/mcp_config.json`.
 - **Codex:** `codex mcp add paidsync --url https://mcp.paidsync.ai/mcp`, then `codex mcp login paidsync`.
 - **Claude (claude.ai, Desktop):** the user adds PaidSync from the connector directory (https://claude.ai/directory/connectors/paidsync-mcpp) or as a custom connector with the address above. An agent cannot do this step for them.
-- **ChatGPT:** the user installs PaidSync from Plugins (https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or adds a remote MCP server with the address above in Developer mode, choosing OAuth.
+- **ChatGPT:** the user installs PaidSync from Plugins (https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or, in ChatGPT on the web, opens Plugins, selects `+`, then Add custom MCP server, enters the address above, chooses OAuth, selects Create as a plugin, installs it and starts a new chat (https://developers.openai.com/api/docs/guides/custom-mcp-server).
 
 ## After connecting
 
