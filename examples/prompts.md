@@ -2,7 +2,7 @@
 
 Paste these into Claude, ChatGPT, Cursor, Codex or any MCP client once PaidSync is connected.
 
-Where a prompt changes something, the tool previews first and waits for your confirmation.
+Most prompts below that change something preview first and wait for your confirmation. Checks vary by tool: some configuration and upload tools apply on the first call, so read the tool's notes before you approve.
 
 ## 1. Find wasted spend
 
