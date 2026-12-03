@@ -1,0 +1,6 @@
+# ~/.codex/config.toml (or .codex/config.toml in a trusted project)
+# Then run: codex mcp login paidsync
+[mcp_servers.paidsync]
+url = "https://mcp.paidsync.ai/mcp"
+# Ask before any PaidSync tool that is not marked read-only
+default_tools_approval_mode = "writes"
