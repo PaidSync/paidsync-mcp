@@ -7,7 +7,7 @@ The server address for every client is `https://mcp.paidsync.ai/mcp`. Most probl
 The sign-in has not finished. Each client signs you in with OAuth the first time it calls the server.
 
 - **Claude Code**: type `/mcp`, pick `paidsync` and sign in. A server added with `--scope project` (the `.mcp.json` file) waits for your approval the first time you open `claude` in that folder.
-- **Codex**: `codex mcp add` opens the browser sign-in by itself. If you closed it, run `codex mcp login paidsync`. `codex mcp list` should show `Auth: OAuth`.
+- **Codex**: run `codex mcp login paidsync`. `codex mcp list` should show `Auth: OAuth`.
 - **Cursor**: open Cursor Settings, then MCP, enable `paidsync` and sign in. The Cursor CLI lists a new server as needing approval until you enable it.
 - **claude.ai and Claude Desktop**: open Customize, then Connectors, and press Connect on PaidSync.
 - **ChatGPT**: open the PaidSync app from Plugins and sign in again.
