@@ -2,7 +2,7 @@
 
 Instructions for an AI agent that is setting this server up for a user.
 
-PaidSync's hosted MCP server: 630+ tools across 14 platforms (Google Ads, Meta, LinkedIn, TikTok, Microsoft Ads, ChatGPT Ads, Snapchat, Reddit, Pinterest, X, GA4, Tag Manager, Search Console, Merchant Center).
+PaidSync's hosted MCP server: 630+ tools across 14 platforms (Google Ads, Meta, LinkedIn, TikTok, Microsoft Ads, ChatGPT Ads, Snapchat, Reddit, Pinterest, X, GA4, Tag Manager, Search Console, Merchant Center). Free for 100 tasks a month with no card.
 
 ## Server
 
