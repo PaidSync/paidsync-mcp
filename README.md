@@ -1,7 +1,8 @@
-# PaidSync MCP server
+# PaidSync MCP server: Google Ads, Meta Ads, LinkedIn Ads and GA4 MCP for Claude, ChatGPT, Cursor and Codex
 
 A hosted MCP server that connects Claude, ChatGPT, Cursor, Codex or any MCP client to your ad accounts, so the assistant reads results and makes the changes you approve.
 630+ tools across 14 platforms on one address, `https://mcp.paidsync.ai/mcp`: Google Ads, Meta, LinkedIn, TikTok, Microsoft Ads, ChatGPT Ads, Snapchat, Reddit, Pinterest and X, plus Google Analytics 4, Google Tag Manager, Search Console and Merchant Center.
+Free for 100 tasks a month with no card (a task is one thing your AI does for you, per [paidsync.ai/pricing](https://paidsync.ai/pricing)). This repo holds the setup for every client, tested configs and [troubleshooting](./TROUBLESHOOTING.md); the server is hosted and its source is not published here.
 
 ## Quickstart
 
@@ -76,7 +77,7 @@ default_tools_approval_mode = "writes"
 
 In any chat, ask "Connect my Google Ads" (or Meta, LinkedIn, TikTok and so on, one at a time). The assistant replies with a link to the platform's own sign-in screen, so PaidSync never sees that password. You can also connect from the PaidSync dashboard; both routes use the same PaidSync login.
 
-Ready-made config files are in [`examples/`](./examples).
+Ready-made config files are in [`examples/`](./examples). What each platform needs on its side: [docs/connect-platforms.md](./docs/connect-platforms.md). Something not working: [TROUBLESHOOTING.md](./TROUBLESHOOTING.md).
 
 ## Five prompts to try
 
@@ -130,7 +131,19 @@ Checks vary by tool. Most campaign creates and updates preview first; some confi
 
 ## How it compares with the platforms' own servers
 
-Google publishes a free, open-source [Google Ads MCP server](https://github.com/googleads/google-ads-mcp) that you host yourself; its README, read on 3 December 2026, lists seven tools for GAQL reads, account discovery, and asset and label changes. Meta documents its own [hosted ads MCP server](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview). If you need one platform and want the vendor's own server, start there. PaidSync is for teams that want campaign changes across several platforms from one hosted connection. Checks vary by tool: most campaign creates and updates preview first, and some configuration and upload tools apply on the first call. The [Google Ads repo](https://github.com/PaidSync/google-ads-mcp#how-it-compares-with-googles-official-server) has a side-by-side table.
+Google publishes a free, open-source [Google Ads MCP server](https://github.com/googleads/google-ads-mcp) that you host yourself; its README, read on 11 December 2026, lists nine tools: GAQL reads and account discovery, plus changes to assets (video upload included), labels, negative keywords and shared negative lists. Google's own page says it cannot create, modify, pause or enable campaigns, ad groups, ads, budgets or bids. Meta documents its own [hosted ads MCP server](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) at `https://mcp.facebook.com/ads`, which reads reporting and creates and edits campaigns, ad sets and ads. If you need one platform and want the vendor's own server, start there. PaidSync is for teams that want campaign changes across several platforms from one hosted connection. Checks vary by tool: most campaign creates and updates preview first, and some configuration and upload tools apply on the first call. The [Google Ads repo](https://github.com/PaidSync/google-ads-mcp#how-it-compares-with-googles-official-server) has a side-by-side table.
+
+## Configuration checks
+
+Run on 11 December 2026 against `https://mcp.paidsync.ai/mcp`:
+
+- The server answers an unsigned request with `401` and a `WWW-Authenticate` header pointing to its OAuth metadata, which names `https://api.paidsync.ai` as the authorization server with dynamic client registration. This is what Claude, ChatGPT, Cursor and Codex read to start the sign-in.
+- Claude Code: `claude mcp add --scope project --transport http paidsync https://mcp.paidsync.ai/mcp` writes the `.mcp.json` shown above, and `claude mcp list` lists the server (pending approval until you open `claude` in that folder).
+- Codex: `codex mcp add paidsync --url https://mcp.paidsync.ai/mcp` writes the TOML entry above, opens the browser sign-in by itself, and `codex mcp list` shows `Auth: OAuth`.
+- Cursor: the `.cursor/mcp.json` above is read by `cursor-agent mcp list` (listed as needing approval until you enable it).
+- claude.ai: the PaidSync connector shows as connected on a signed-in PaidSync login.
+
+These check the configs and the sign-in start. They do not replace a sign-in with your own login, which only you can do.
 
 ## FAQ
 
@@ -156,10 +169,10 @@ Yes. Google Ads manager (MCC) accounts, several Google logins in one connection,
 
 ## Where the numbers come from
 
-- 630+ tools across 14 platforms: the live server count (prod), as shown on [paidsync.ai/google-ads-mcp](https://paidsync.ai/google-ads-mcp) and the other platform pages.
+- 630+ tools across 14 platforms: tools that call an ad or analytics platform's API, from [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json) (636 on 11 December 2026). The server's own catalog also holds account, helper and cross-platform tools, so `paidsync_context` lists more.
 - Google Ads 150+, Meta 92, LinkedIn 34: [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json) and each platform page.
 
-Checked on 3 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
+Checked on 11 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
 
 More setup guides: [Claude](https://paidsync.ai/connect/google-ads-to-claude), [ChatGPT](https://paidsync.ai/connect/google-ads-to-chatgpt), [Claude Code](https://paidsync.ai/connect/google-ads-to-claude-code), [Cursor](https://paidsync.ai/connect/ads-to-cursor), [Codex](https://paidsync.ai/connect/ads-to-codex).
 
