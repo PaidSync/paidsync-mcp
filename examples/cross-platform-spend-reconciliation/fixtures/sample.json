@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "period": "2026-12-01/2026-12-07",
+  "timezone": "UTC",
+  "rows": [
+    {"platform": "Google Ads", "account": "G-100", "campaign": "Search A", "currency": "USD", "spend": 100},
+    {"platform": "Google Ads", "account": "G-100", "campaign": "Search B", "currency": "USD", "spend": 50},
+    {"platform": "Meta Ads", "account": "M-200", "campaign": "Prospecting", "currency": "USD", "spend": 120},
+    {"platform": "Meta Ads", "account": "M-201", "campaign": "Europe", "currency": "EUR", "spend": 80}
+  ],
+  "reportedTotals": [
+    {"platform": "Google Ads", "account": "G-100", "currency": "USD", "spend": 151},
+    {"platform": "Meta Ads", "account": "M-200", "currency": "USD", "spend": 120},
+    {"platform": "Meta Ads", "account": "M-201", "currency": "EUR", "spend": 80}
+  ]
+}

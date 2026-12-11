@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "period": "2026-12-01/2026-12-07",
+  "accounts": [
+    {"id": "AC-1", "name": "North", "currency": "USD", "spend": 500, "conversions": 0, "trackingHealthy": false, "pacingVariancePct": 30, "disapprovedAds": 2},
+    {"id": "AC-2", "name": "South", "currency": "EUR", "spend": 300, "conversions": 8, "trackingHealthy": true, "pacingVariancePct": -25, "disapprovedAds": 0},
+    {"id": "AC-3", "name": "West", "currency": "USD", "spend": 70, "conversions": 0, "trackingHealthy": true, "pacingVariancePct": 5, "disapprovedAds": 1}
+  ]
+}

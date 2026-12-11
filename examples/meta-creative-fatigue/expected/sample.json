@@ -1,0 +1,7 @@
+{
+  "ads": [
+    {"id": "A-1", "earlyCtrPct": 2, "lateCtrPct": 1, "lateFrequency": 3.5, "ctrDecayPct": 50, "sparseData": false, "fatigueReview": true, "warning": null},
+    {"id": "A-2", "earlyCtrPct": 2, "lateCtrPct": 1, "lateFrequency": 4, "ctrDecayPct": 50, "sparseData": true, "fatigueReview": false, "warning": "Fewer than 1000 impressions in at least one period"},
+    {"id": "A-3", "earlyCtrPct": 2, "lateCtrPct": 1.9, "lateFrequency": 4, "ctrDecayPct": 5, "sparseData": false, "fatigueReview": false, "warning": null}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "paidsync-mcp-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

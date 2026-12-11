@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "currency": "USD",
+  "minimumSpend": 50,
+  "minimumClicks": 10,
+  "rows": [
+    {"campaign": "Prospecting", "query": "free crm", "spend": 80, "clicks": 20, "conversions": 0},
+    {"campaign": "Brand", "query": "Free CRM", "spend": 20, "clicks": 5, "conversions": 1},
+    {"campaign": "Prospecting", "query": "jobs", "spend": 70, "clicks": 15, "conversions": 0},
+    {"campaign": "Prospecting", "query": "cheap crm", "spend": 40, "clicks": 10, "conversions": 0},
+    {"campaign": "Brand", "query": "crm pricing", "spend": 90, "clicks": 20, "conversions": 2}
+  ]
+}

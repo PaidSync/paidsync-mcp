@@ -1,0 +1,9 @@
+{
+  "currency": "USD",
+  "daysRemaining": 20,
+  "applied": false,
+  "previews": [
+    {"id": "C-1", "name": "Search", "currentDailyBudget": 50, "proposedDailyBudget": 40, "currentProjectedSpend": 1600, "proposedProjectedSpend": 1400, "projectedDifference": -200},
+    {"id": "C-2", "name": "Shopping", "currentDailyBudget": 20, "proposedDailyBudget": 25, "currentProjectedSpend": 500, "proposedProjectedSpend": 600, "projectedDifference": 100}
+  ]
+}
