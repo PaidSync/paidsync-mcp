@@ -1,0 +1,6 @@
+{
+  "synthetic": true,
+  "period": "2026-12-01/2026-12-07",
+  "ads": {"conversions": 40, "dateBasis": "interaction date", "attribution": "data-driven", "definition": "primary lead actions", "timezone": "America/New_York"},
+  "ga4": {"conversions": 31, "dateBasis": "event date", "attribution": "cross-channel data-driven", "definition": "form_submit key event", "timezone": "UTC"}
+}

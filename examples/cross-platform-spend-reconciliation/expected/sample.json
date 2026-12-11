@@ -1,0 +1,11 @@
+{
+  "period": "2026-12-01/2026-12-07",
+  "timezone": "UTC",
+  "totalsByCurrency": [
+    {"currency": "EUR", "detailSpend": 80},
+    {"currency": "USD", "detailSpend": 270}
+  ],
+  "differences": [
+    {"platform": "Google Ads", "account": "G-100", "currency": "USD", "detailSpend": 150, "reportedSpend": 151, "difference": 1}
+  ]
+}

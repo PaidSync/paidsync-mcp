@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "minimumImpressions": 1000,
+  "frequencyThreshold": 3,
+  "ctrDecayThresholdPct": 25,
+  "ads": [
+    {"id": "A-1", "early": {"impressions": 2000, "clicks": 40, "frequency": 2}, "late": {"impressions": 2000, "clicks": 20, "frequency": 3.5}},
+    {"id": "A-2", "early": {"impressions": 400, "clicks": 8, "frequency": 1.5}, "late": {"impressions": 500, "clicks": 5, "frequency": 4}},
+    {"id": "A-3", "early": {"impressions": 2000, "clicks": 40, "frequency": 2}, "late": {"impressions": 2000, "clicks": 38, "frequency": 4}}
+  ]
+}

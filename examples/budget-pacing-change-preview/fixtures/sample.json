@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "currency": "USD",
+  "daysElapsed": 10,
+  "daysInMonth": 30,
+  "campaigns": [
+    {"id": "C-1", "name": "Search", "spendToDate": 600, "currentDailyBudget": 50, "proposedDailyBudget": 40},
+    {"id": "C-2", "name": "Shopping", "spendToDate": 100, "currentDailyBudget": 20, "proposedDailyBudget": 25}
+  ]
+}

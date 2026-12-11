@@ -1,0 +1,7 @@
+{
+  "currency": "USD",
+  "reviewCandidates": [
+    {"query": "jobs", "spend": 70, "clicks": 15, "conversions": 0}
+  ],
+  "protectedConvertingQueries": ["free crm", "crm pricing"]
+}

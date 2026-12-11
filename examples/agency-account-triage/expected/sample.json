@@ -1,0 +1,8 @@
+{
+  "period": "2026-12-01/2026-12-07",
+  "ranked": [
+    {"id": "AC-1", "name": "North", "currency": "USD", "score": 7, "issues": ["tracking needs investigation", "spend with zero conversions", "pacing variance at least 20%", "disapproved ads"]},
+    {"id": "AC-2", "name": "South", "currency": "EUR", "score": 1, "issues": ["pacing variance at least 20%"]},
+    {"id": "AC-3", "name": "West", "currency": "USD", "score": 1, "issues": ["disapproved ads"]}
+  ]
+}

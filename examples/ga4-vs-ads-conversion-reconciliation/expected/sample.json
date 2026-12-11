@@ -1,0 +1,9 @@
+{
+  "period": "2026-12-01/2026-12-07",
+  "adsConversions": 40,
+  "ga4Conversions": 31,
+  "gapAdsMinusGa4": 9,
+  "possibleExplanations": ["date basis differs", "attribution model differs", "counted conversion definition differs", "report timezone differs"],
+  "requiresInvestigation": true,
+  "adjustedConversions": null
+}
