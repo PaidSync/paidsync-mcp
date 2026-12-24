@@ -1,7 +1,7 @@
 # PaidSync MCP server: Google Ads, Meta Ads, LinkedIn Ads and GA4 MCP for Claude, ChatGPT, Cursor and Codex
 
-A hosted MCP server that connects Claude, ChatGPT, Cursor, Codex or any MCP client to your ad accounts, so the assistant reads results and makes the changes you approve.
-630+ tools across 14 platforms on one address, `https://mcp.paidsync.ai/mcp`: Google Ads, Meta, LinkedIn, TikTok, Microsoft Ads, ChatGPT Ads, Snapchat, Reddit, Pinterest and X, plus Google Analytics 4, Google Tag Manager, Search Console and Merchant Center.
+PaidSync.ai connects Claude, ChatGPT, Gemini and other AI apps to 14 ad, tracking and analytics platforms, for reports and changes in plain words.
+770+ tools across 14 platforms on one address, `https://mcp.paidsync.ai/mcp`: Google Ads, Meta, LinkedIn, TikTok, Microsoft Ads, ChatGPT Ads, Snapchat, Reddit, Pinterest and X, plus Google Analytics 4, Google Tag Manager, Search Console and Merchant Center.
 Free for 100 tasks a month with no card (a task is one thing your AI does for you; Free has no top-up, so at 100 nothing runs until the monthly reset, per [paidsync.ai/pricing](https://paidsync.ai/pricing)). This repo holds the setup for every client, tested configs and [troubleshooting](./TROUBLESHOOTING.md); the server is hosted and its source is not published here.
 
 ## Quickstart
@@ -25,8 +25,6 @@ There is no API key in the address and nothing to install or host. Each client s
 1. The PaidSync app is listed in ChatGPT's directory. Open the [PaidSync listing in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or open Plugins in the ChatGPT sidebar and search `PaidSync`. The developer is Advanced Technology Labs LLC, the company that operates PaidSync.
 2. Click Install plugin and sign in with your PaidSync login.
 3. To add it as a custom MCP server instead, use ChatGPT on the web ([OpenAI's guide](https://developers.openai.com/api/docs/guides/custom-mcp-server)): open Plugins, select `+`, then Add custom MCP server. Enter a name and the server address above, choose OAuth, review the risk warning, select Create as a plugin, then install the plugin and start a new chat. Workspace permissions can restrict this.
-
-In ChatGPT, Google Ads and Meta include changes. TikTok, LinkedIn, Reddit, Snapchat, Pinterest, X and ChatGPT Ads are reporting in ChatGPT; changes on those run from Claude and the other MCP clients.
 
 ### Claude Code
 
@@ -98,7 +96,7 @@ More in [`examples/prompts.md`](./examples/prompts.md).
 | Google Tag Manager, Google Analytics 4, Merchant Center | Reads and configures |
 | Search Console | Reads only |
 
-Platform pages with tool lists and limits: [Google Ads](https://github.com/PaidSync/google-ads-mcp) (150+ tools), [Meta](https://github.com/PaidSync/meta-ads-mcp) (92), [LinkedIn](https://github.com/PaidSync/linkedin-ads-mcp) (34). Ready-made agent skills that work from exported files: [PaidSync/paidsync-ads-skills](https://github.com/PaidSync/paidsync-ads-skills).
+Platform pages with tool lists and limits: [Google Ads](https://github.com/PaidSync/google-ads-mcp), [Meta](https://github.com/PaidSync/meta-ads-mcp), [LinkedIn](https://github.com/PaidSync/linkedin-ads-mcp). Ready-made agent skills that work from exported files: [PaidSync/paidsync-ads-skills](https://github.com/PaidSync/paidsync-ads-skills).
 
 ## How the tool list stays small
 
@@ -114,24 +112,24 @@ Platform pages with tool lists and limits: [Google Ads](https://github.com/PaidS
 - Each ad platform connects separately, on its own sign-in screen. Merchant Center, GA4 and Search Console use the same Google sign-in.
 - Depth differs by platform. Snapchat, Reddit, Pinterest and X manage what already runs; they do not build new campaigns. Search Console is read-only.
 - Some Google Analytics, Tag Manager and upload tools have no dry run and apply on the first call.
-- Approval cards and Undo live in the PaidSync web workspace. Over MCP, the approval step is your client's own prompt.
+- Approval cards and Undo live in the PaidSync web workspace. Over MCP, your client can ask you before a tool call.
 
 ## Checks before changes
 
 These run on the PaidSync server, whatever client you use.
 
-Checks vary by tool. Most campaign creates and updates preview first; some configuration and upload tools apply on the first call.
+Checks vary by tool. New campaigns and budget changes on Google Ads, Meta and LinkedIn start as a preview. Pauses and removals need an explicit confirm. Some configuration and upload tools apply on the first call.
 
-- **Dry run first.** Most campaign create and update tools return a preview by default (`dry_run`) and change nothing until a second, explicit call. Some Google Analytics, Tag Manager and upload tools have no dry run.
-- **Confirmation for hard-to-undo moves.** On the campaign tools, pauses, enables, removals and budget changes refuse to run without `confirm_destructive`.
+- **Dry run first.** New campaigns and budget changes on Google Ads, Meta and LinkedIn start as a preview (`dry_run`) and change nothing until a second, explicit call. Some Google Analytics, Tag Manager and upload tools have no dry run.
+- **Confirmation for hard-to-undo moves.** Pauses and removals need an explicit confirm (`confirm_destructive`).
 - **Safe starting state.** New Google Ads and Meta campaigns start paused, and new LinkedIn campaigns start as drafts, unless you ask for them live.
 - **Your client's approval.** Claude, ChatGPT, Cursor and Codex can each ask before a tool call. Keep that on for tools that change your account. The server checks above are defaults, not locks, and the assistant can make a live change when you ask it to.
-- **Approval cards and Undo** live in the PaidSync web workspace. Over MCP, the approval step is your client's own prompt.
+- **Approval cards and Undo** live in the PaidSync web workspace. Over MCP, your client can ask you before a tool call.
 - **Tokens.** Platform tokens are stored encrypted (AES-256-GCM) in Google Cloud in the United States and deleted when you disconnect.
 
 ## How it compares with the platforms' own servers
 
-Google publishes a free, open-source [Google Ads MCP server](https://github.com/googleads/google-ads-mcp) that you host yourself; its README, read on 11 December 2026, lists nine tools: GAQL reads and account discovery, plus changes to assets (video upload only when run locally over stdio), labels, negative keywords and shared negative lists. Google's own page says it cannot create, modify, pause or enable campaigns, ad groups, ads, budgets or bids. Meta documents its own [hosted ads MCP server](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) at `https://mcp.facebook.com/ads`, which reads reporting and creates and edits campaigns, ad sets and ads. If you need one platform and want the vendor's own server, start there. PaidSync is for teams that want campaign changes across several platforms from one hosted connection. Checks vary by tool: most campaign creates and updates preview first, and some configuration and upload tools apply on the first call. The [Google Ads repo](https://github.com/PaidSync/google-ads-mcp#how-it-compares-with-googles-official-server) has a side-by-side table.
+Google publishes a free, open-source [Google Ads MCP server](https://github.com/googleads/google-ads-mcp) that you host yourself; its README, read on 11 December 2026, lists nine tools: GAQL reads and account discovery, plus changes to assets (video upload only when run locally over stdio), labels, negative keywords and shared negative lists. Google's own page says it cannot create, modify, pause or enable campaigns, ad groups, ads, budgets or bids. Meta documents its own [hosted ads MCP server](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview) at `https://mcp.facebook.com/ads`, which reads reporting and creates and edits campaigns, ad sets and ads. If you need one platform and want the vendor's own server, start there. PaidSync is for teams that want campaign changes across several platforms from one hosted connection. Checks vary by tool. New campaigns and budget changes on Google Ads, Meta and LinkedIn start as a preview. Pauses and removals need an explicit confirm. Some configuration and upload tools apply on the first call. The [Google Ads repo](https://github.com/PaidSync/google-ads-mcp#how-it-compares-with-googles-official-server) has a side-by-side table.
 
 ## Configuration checks
 
@@ -161,7 +159,7 @@ It depends on the job. Google's official server can be self-hosted; Meta's offic
 
 ### Is it safe to let an AI change my ads?
 
-You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can ask before a tool call. On PaidSync, checks vary by tool: most campaign creates and updates preview as a dry run first, campaign pauses and removals need an explicit confirmation, and new Google Ads and Meta campaigns start paused (LinkedIn as drafts). Some configuration and upload tools apply on the first call. Sign-in to the ad platform happens on the platform's own screen, so PaidSync never sees that password, and you can disconnect at any time. PaidSync is a third party that stores the platform's access tokens (encrypted, United States), so weigh that the way you would any hosted ads tool.
+You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can ask before a tool call. On PaidSync, checks vary by tool. New campaigns and budget changes on Google Ads, Meta and LinkedIn start as a preview. Pauses and removals need an explicit confirm. New Google Ads and Meta campaigns start paused (LinkedIn as drafts). Some configuration and upload tools apply on the first call. Sign-in to the ad platform happens on the platform's own screen, so PaidSync never sees that password, and you can disconnect at any time. PaidSync is a third party that stores the platform's access tokens (encrypted, United States), so weigh that the way you would any hosted ads tool.
 
 ### Does it work with agency and manager accounts?
 
@@ -169,10 +167,10 @@ Yes. Google Ads manager (MCC) accounts, several Google logins in one connection,
 
 ## Where the numbers come from
 
-- 630+ tools across 14 platforms: tools that call an ad or analytics platform's API, from [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json) (636 on 11 December 2026). The server's own catalog also holds account, helper and cross-platform tools, so `paidsync_context` lists more.
-- Google Ads 150+, Meta 92, LinkedIn 34: [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json) and each platform page.
+- 770+ tools across 14 platforms: the count on [paidsync.ai/pricing](https://paidsync.ai/pricing). [capability-matrix.json](https://paidsync.ai/capability-matrix.json) counts the tools that call each platform's own API, so it adds up to less.
+- Free plan of 100 tasks a month, no card: [paidsync.ai/pricing](https://paidsync.ai/pricing).
 
-Checked on 11 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
+Checked on 24 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
 
 More setup guides: [Claude](https://paidsync.ai/connect/google-ads-to-claude), [ChatGPT](https://paidsync.ai/connect/google-ads-to-chatgpt), [Claude Code](https://paidsync.ai/connect/google-ads-to-claude-code), [Cursor](https://paidsync.ai/connect/ads-to-cursor), [Codex](https://paidsync.ai/connect/ads-to-codex).
 
