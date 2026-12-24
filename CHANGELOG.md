@@ -4,6 +4,14 @@ All notable changes to PaidSync.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2026-12-24]
+
+### Corrected
+- Tool count: 770+ tools across 14 platforms, as on paidsync.ai/pricing; README, install guide and server.json said 630+
+- README: which changes start as a preview and which need an explicit confirm
+- README: removed the list of platforms described as reporting in ChatGPT
+- Package version 2.3.3 for the registry entry that carries the corrected description
+
 ## [2026-10-26]
 
 ### Corrected
