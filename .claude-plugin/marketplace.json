@@ -1,0 +1,17 @@
+{
+  "name": "paidsync-mcp",
+  "description": "The hosted PaidSync MCP server with all 14 ad, tracking and analytics platforms on one address.",
+  "owner": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "plugins": [
+    {
+      "name": "paidsync-mcp",
+      "source": "./",
+      "description": "Connects Claude Code to the main PaidSync address: Google Ads, Meta, LinkedIn, TikTok, Microsoft Ads and nine more platforms in one sign-in, for reports across channels and campaign changes.",
+      "category": "marketing"
+    }
+  ]
+}

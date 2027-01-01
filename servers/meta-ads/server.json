@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.paidsync/meta-ads-facebook-ads",
+  "title": "Meta Ads by PaidSync.ai",
+  "description": "Read Facebook and Instagram ad results; create and edit campaigns, ad sets, ads and audiences.",
+  "version": "1.0.0",
+  "websiteUrl": "https://paidsync.ai/meta-ads-mcp",
+  "repository": {
+    "url": "https://github.com/PaidSync/meta-ads-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.paidsync.ai/mcp/meta-ads"
+    }
+  ]
+}

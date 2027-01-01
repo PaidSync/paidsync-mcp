@@ -1,16 +1,23 @@
-name: Publish the MCP registry entry
+name: Publish the MCP registry entry of the main address
 
-# Runs when server.json changes on main, so the registry never falls behind the file.
+# server.json is the main address. Runs when it changes on main, so the registry never falls behind the file.
+# The platform entries in servers/<slug>/server.json stand under our domain (ai.paidsync/...). We publish those by hand with the key that proves the domain, never here.
 on:
   push:
     branches: [main]
     paths: [server.json]
   workflow_dispatch:
+    inputs:
+      entry:
+        description: "The file to publish"
+        required: true
+        default: server.json
 
 permissions: {}
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main' # a manual run from another branch would publish unmerged files for good
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -18,10 +25,28 @@ jobs:
     env:
       MCP_PUBLISHER_VERSION: v1.8.1
     steps:
-      - name: Check out the entry
+      - name: Check out the entries
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0 # the step below compares with the commit before the push
+      - name: List the changed entries
+        env:
+          EVENT: ${{ github.event_name }}
+          ENTRY: ${{ inputs.entry }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = workflow_dispatch ]; then
+            printf '%s\n' "$ENTRY" > "$RUNNER_TEMP/entries"
+          else
+            # Stops here if the earlier commit is unknown (a rewritten main): then publish by hand, one entry per run.
+            git cat-file -e "$BEFORE^{commit}"
+            # A deleted file is left out: retiring an entry is the manual workflow registry-status.yml.
+            git diff --name-only --no-renames --diff-filter=d "$BEFORE" "$GITHUB_SHA" \
+              -- server.json > "$RUNNER_TEMP/entries"
+          fi
+          cat "$RUNNER_TEMP/entries"
       - name: Install cosign
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
       - name: Download and verify mcp-publisher
@@ -37,8 +62,29 @@ jobs:
           tar xzf "$archive" mcp-publisher
       - name: Sign in with GitHub OIDC
         run: ./mcp-publisher login github-oidc
-      - name: Validate and publish
+      - name: Validate and publish each entry
         run: |
-          set -euo pipefail
-          ./mcp-publisher validate
-          ./mcp-publisher publish
+          set -uo pipefail
+          # Called from an if, where bash ignores -e, so every step that must stop an entry says so itself.
+          publish() {
+            [[ "$1" = server.json ]] || { echo "not an entry path"; return 1; }
+            local name version repo live
+            name=$(jq -er '.name' "$1") && version=$(jq -er '.version' "$1") && repo=$(jq -er '.repository.url' "$1") || return 1
+            # A published version can never be corrected, so its repository link has to open first.
+            curl -fsSL -m 20 -o /dev/null "$repo" || { echo "$repo does not open"; return 1; }
+            # Already there with the same content (a re-run after another entry failed): nothing to do.
+            if live=$(curl -fsSL -m 20 "https://registry.modelcontextprotocol.io/v0.1/servers/$(jq -rn --arg v "$name" '$v|@uri')/versions/$version" 2>/dev/null); then
+              diff <(jq -S '.server' <<< "$live") <(jq -S . "$1") && { echo "$name $version is already published"; return 0; }
+              echo "$name $version is published with other content: raise the version"; return 1
+            fi
+            ./mcp-publisher validate "$1" && ./mcp-publisher publish "$1"
+          }
+          failed=0
+          while IFS= read -r entry; do
+            echo "::group::$entry"
+            if publish "$entry" < /dev/null; then result="published"; else result="FAILED"; failed=1; fi
+            echo "::endgroup::"
+            [ "$result" = published ] || echo "::error file=$entry::$entry was not published, open its group above"
+            echo "- $entry: $result" >> "$GITHUB_STEP_SUMMARY"
+          done < "$RUNNER_TEMP/entries"
+          exit "$failed"

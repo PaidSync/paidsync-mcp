@@ -1,0 +1,9 @@
+# Only the files the help server reads
+*
+!package.json
+!server.json
+!*.md
+!docs
+!examples
+!servers
+!help-server

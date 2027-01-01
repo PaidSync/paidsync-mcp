@@ -1,6 +1,6 @@
 # Connect Google Ads, Meta Ads, LinkedIn Ads and GA4 to the PaidSync MCP server
 
-First add the server to your client (Claude, ChatGPT, Cursor, Claude Code or Codex) with the [Quickstart](../README.md#quickstart). Then connect each platform once, in any chat, in plain words. The assistant answers with a link to the platform's own sign-in screen, so PaidSync never sees that password. You can also connect from the PaidSync dashboard; both routes use the same PaidSync login.
+First add the server to your client (Claude, ChatGPT, Cursor, Claude Code or Codex) with the [Quickstart](../README.md#quickstart). Then connect each platform once, in any chat, in plain words. The assistant answers with a link to the platform's own sign-in screen, so PaidSync never sees that password. You can also connect from the PaidSync dashboard; both routes use the same PaidSync login. A [platform's own address](../README.md#one-address-per-platform) works the same way and connects that platform only.
 
 Each platform decides what the login you sign in with may see and change. If an account is missing or a change is refused, the role on the platform side is the first thing to check.
 
@@ -44,7 +44,7 @@ Each platform decides what the login you sign in with may see and change. If an 
 
 - GA4 connects on its own, even when Google Ads is already connected with the same Google login. Tag Manager, Merchant Center and Search Console work the same way.
 - Reports need at least the Viewer role on the GA4 property. Creating key events or other settings needs the Editor role.
-- Some GA4 settings tools have no dry run and apply on the first call. Ask the assistant to show the change before you approve it.
+- Nearly all GA4 settings tools have no dry run and apply on the first call. Ask the assistant to show the change before you approve it.
 
 ## Questions to try after connecting
 
@@ -53,4 +53,4 @@ Each platform decides what the login you sign in with may see and change. If an 
 - "Break down last month's LinkedIn spend by job title."
 - "Sessions and key events by source and medium, last 28 days."
 
-Checked on 11 December 2026. Platform screens and role names change; if a step looks different, open an [issue](../../../issues/new).
+Checked on 11 December 2026; the addresses and the GA4 dry run note on 1 January 2027. Platform screens and role names change; if a step looks different, open an [issue](../../../issues/new).

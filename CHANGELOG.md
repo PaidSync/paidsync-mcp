@@ -4,6 +4,26 @@ All notable changes to PaidSync.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2027-01-01]
+
+### Added
+- README: a table of the 14 platform addresses, each serving one platform's tools
+- `servers/<slug>/server.json`: a registry entry for six platform addresses, published by the same workflow as the main entry
+- Tool lists and limits for Reddit, Pinterest, ChatGPT Ads and Merchant Center under `servers/`; Google Ads, Meta Ads, LinkedIn Ads, Google Analytics and Tag Manager have a repository of their own
+- `.claude-plugin/` and `.mcp.json`: this repository installs as a Claude Code plugin; `gemini-extension.json`: and as a Gemini CLI extension
+- `help-server/` with a Dockerfile: a local server that answers questions from these files and reaches no account
+- Setup for Devin, where Windsurf's documentation now leads
+
+### Changed
+- README shortened; how the tool list works, the comparison with Google's and Meta's servers and the configuration checks are in `docs/how-it-works.md`
+
+### Corrected
+- The free plan's task number is no longer written here; paidsync.ai/pricing has it
+- Most Google Analytics and Tag Manager change tools have no dry run; the files said some
+- ChatGPT: the PaidSync app changes more than Google Ads and Meta; the files said only those two
+- A link to a feedback form that no longer exists
+- This file keeps changes to the server and its docs; notes about the company, its website and hosting are out
+
 ## [2026-12-24]
 
 ### Corrected
@@ -26,7 +46,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Setup is sign-in only: add `https://mcp.paidsync.ai/mcp` and sign in. No API key in the URL; headless runs send the key in an `Authorization` header
 
 ### Corrected
-- Earlier entries below list a LinkedIn Marketing Partner status and the retired Plus and Max pricing tiers. PaidSync does not hold a LinkedIn Marketing Partner status, and current pricing is Free, Pro from $99 a month and Team from $249 a month
+- Earlier versions of this file listed a LinkedIn Marketing Partner status, which PaidSync does not hold, and pricing tiers that are retired. Current plans: [paidsync.ai/pricing](https://paidsync.ai/pricing)
 
 ## [2026-06-26]
 
@@ -36,62 +56,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - Full campaign creation is available on Google, Meta, LinkedIn, and OpenAI. TikTok, Snapchat, Reddit, Pinterest, and Microsoft are read, manage, and optimize (campaign creation happens in each platform's own ad manager).
-
-## [2026-05-11]
-
-### Added
-- 4 channel-specific landing pages: /google-ads-mcp, /meta-ads-mcp, /linkedin-ads-mcp, /tiktok-ads-mcp
-- /run-ads-with-ai pillar page positioning PaidSync as the MCP that runs ads, not just reads them
-- Comparison article: PaidSync vs Meta AI Ads Connector (published May 2026)
-- Static asset hash gate in the deploy pipeline (no more silent no-op deploys for asset-only changes)
-- AEO daemon design spec (cron-based daily LLM visibility monitoring across 5 engines)
-
-### Changed
-- Killed `staging.paidsync.ai`. Single staging URL is now `paidsync-staging.vercel.app`. Firebase auth on staging now uses `paidsync-prod.firebaseapp.com` as authDomain.
-
-### Verified
-- 380+ tools across 7 platforms (Google Ads, Meta, LinkedIn, TikTok, GTM, GA4, GSC)
-- Meta Business Partner, LinkedIn Marketing Partner, TikTok Marketing Partner status active
-- Free + $49 Plus + $99 Pro + $199 Max pricing tiers (Team and Enterprise quote-based)
-
-## [2026-05-10]
-
-### Changed
-- Backend cutover from `marine-aria-493412-k4` to `paidsync-prod` GCP project (project number `37880381009`). All adsagent infra now runs on paidsync-prod.
-- Firestore is now `paidsync-prod` default database (us-central1).
-- Custom domains `mcp.paidsync.ai` and `api.paidsync.ai` mapped to paidsync-prod Cloud Run service.
-
-## [2026-05-09]
-
-### Added
-- Workspace soft-delete feature with 30-day recovery model on admin panel
-- Stripe `pause_collection` integration for paused workspaces
-- Cron-driven workspace purge after recovery window expires
-
-## [2026-05-06]
-
-### Added
-- Founder credit override system (`addCalls` mode for `ahmed@traffiy.com`)
-
-### Changed
-- Founder modal switched from multiplier to absolute "add N credits" mode
-- Non-founder admins remain capped at 1.5x multiplier
-
-## [2026-05-05]
-
-### Milestone
-- 6 paying agencies onboarded in 4 days from pure SEO and LLM citation traffic. Zero outbound, zero paid ads.
-
-## [2026-05-01]
-
-### Added
-- /compare page with feature matrix vs 7 competing MCP servers and AI ad tools
-- Updated llms.txt to clearly position PaidSync vs Optmyzr, Marin, Adalysis, and other category alternatives
-
-## [2026-04-29]
-
-### Fixed
-- `/connections/summary` probe timeout under prod load. Cloud Run now runs prod at 2 CPU / 1Gi RAM to match staging.
 
 ## [2026-04-23]
 
@@ -110,17 +74,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - Google Search Console integration. 6 tools: `connect_google_search_console`, `gsc_auth_status`, `list_gsc_properties`, `get_gsc_search_analytics`, `get_gsc_index_coverage`, `analyze_paid_organic_overlap`.
-- The paid-plus-organic overlap analysis flags Google Ads keywords that the brand already ranks organically for in GSC. This is the differentiating feature for paid media teams who care about cannibalization.
-
-## [2026-04-17]
-
-### Removed
-- "Set as default" UI on the connections dashboard. The data model never had a "default" concept (reads aggregate across all connections, writes resolve via account ID). The UI was solving a problem that did not exist.
-
-## [2026-04-04]
-
-### Milestone
-- First organic PaidSync lead from Claude citation. UAE-based user in Malaysia. Claude recommended PaidSync directly in conversation. Proof point that llms.txt is being indexed and cited by AI engines.
+- The paid-plus-organic overlap analysis flags Google Ads keywords that the brand already ranks organically for in GSC.
 
 ---
 

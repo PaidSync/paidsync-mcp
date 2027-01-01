@@ -3,11 +3,15 @@ name: MCP registry version status
 on:
   workflow_dispatch:
     inputs:
+      name:
+        description: "Entry name after io.github.PaidSync/ (entries under ai.paidsync/ are changed by hand with the domain key)"
+        required: true
+        default: paidsync
       versions:
-        description: "Space-separated versions of io.github.PaidSync/paidsync"
+        description: "Space-separated versions of that entry"
         required: true
       status:
-        description: "active or deprecated"
+        description: "active, deprecated or deleted"
         required: true
         default: deprecated
       message:
@@ -41,11 +45,12 @@ jobs:
         run: ./mcp-publisher login github-oidc
       - name: Update status
         env:
+          NAME: ${{ inputs.name }}
           VERSIONS: ${{ inputs.versions }}
           STATUS: ${{ inputs.status }}
           MESSAGE: ${{ inputs.message }}
         run: |
           set -euo pipefail
           for v in $VERSIONS; do
-            ./mcp-publisher status --status "$STATUS" --message "$MESSAGE" io.github.PaidSync/paidsync "$v"
+            ./mcp-publisher status --status "$STATUS" --message "$MESSAGE" "io.github.PaidSync/$NAME" "$v"
           done

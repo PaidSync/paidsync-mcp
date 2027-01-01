@@ -1,0 +1,11 @@
+{
+  "name": "paidsync-mcp",
+  "version": "1.0.0",
+  "description": "Connects Gemini CLI to the main PaidSync address: Google Ads, Meta, LinkedIn, TikTok, Microsoft Ads and nine more platforms in one sign-in, for reports across channels and campaign changes.",
+  "mcpServers": {
+    "paidsync": {
+      "type": "http",
+      "url": "https://mcp.paidsync.ai/mcp"
+    }
+  }
+}

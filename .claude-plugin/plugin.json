@@ -1,0 +1,25 @@
+{
+  "name": "paidsync-mcp",
+  "displayName": "PaidSync MCP (all platforms)",
+  "version": "1.0.0",
+  "description": "Connects Claude Code to the main PaidSync address: Google Ads, Meta, LinkedIn, TikTok, Microsoft Ads and nine more platforms in one sign-in, for reports across channels and campaign changes.",
+  "author": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "homepage": "https://paidsync.ai",
+  "repository": "https://github.com/PaidSync/paidsync-mcp",
+  "license": "MIT",
+  "keywords": [
+    "google-ads",
+    "meta-ads",
+    "linkedin-ads",
+    "tiktok-ads",
+    "microsoft-ads",
+    "ga4",
+    "marketing",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://paidsync.ai/privacy"
+}

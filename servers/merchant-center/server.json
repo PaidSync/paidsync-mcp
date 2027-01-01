@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.paidsync/google-merchant-center",
+  "title": "Google Merchant Center by PaidSync.ai",
+  "description": "Read Merchant Center products, disapprovals and prices; edit products, feeds, shipping and returns.",
+  "version": "1.0.0",
+  "websiteUrl": "https://paidsync.ai/merchant-center-mcp",
+  "repository": {
+    "url": "https://github.com/PaidSync/paidsync-mcp",
+    "source": "github",
+    "subfolder": "servers/merchant-center"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.paidsync.ai/mcp/merchant-center"
+    }
+  ]
+}

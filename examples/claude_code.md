@@ -28,7 +28,7 @@ List my ad accounts and show last 7 days spend by platform.
 
 ## 4. Connect an ad platform
 
-If the assistant finds no an ad platform account, the MCP link works but the ad account is not connected yet. Ask:
+If the assistant finds no ad account, the server works but the ad account is not connected yet. Ask:
 
 ```
 Connect my Google Ads
@@ -53,6 +53,16 @@ Prefer the OAuth sign-in above. For runs where nobody can sign in, keep a PaidSy
 ```
 
 Applying a change to Google Ads still requires the OAuth sign-in. On other platforms a key can apply changes too, so treat it like a password and prefer OAuth.
+
+## One platform only
+
+Use the platform's own address and a name of its own, for example:
+
+```bash
+claude mcp add --transport http paidsync-tiktok-ads https://mcp.paidsync.ai/mcp/tiktok-ads
+```
+
+All 14 addresses are in the [README](../README.md#one-address-per-platform). Add one of these or the main address, not both.
 
 ## Troubleshooting
 

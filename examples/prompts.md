@@ -15,7 +15,7 @@ Tools: `get_wasted_spend_report`
 ## 2. Costly search terms
 
 ```
-Show the search terms from the last 30 days that cost the most without a single conversion.
+Show the Google Ads search terms from the last 30 days that cost the most without a single conversion.
 ```
 
 Tools: `get_search_terms_report`
@@ -23,7 +23,7 @@ Tools: `get_search_terms_report`
 ## 3. Negatives from n-grams
 
 ```
-Which words in my search terms keep spending without converting? Preview adding them as negatives to my top campaign. Do not apply yet.
+Which words in my Google Ads search terms keep spending without converting? Preview adding them as negatives to my top campaign. Do not apply yet.
 ```
 
 Tools: `analyze_search_term_ngrams`, `add_negative_keywords`
@@ -31,7 +31,7 @@ Tools: `analyze_search_term_ngrams`, `add_negative_keywords`
 ## 4. Budget pacing
 
 ```
-Am I on track to spend my monthly Google Ads budget? Name the campaigns running over or under.
+My monthly Google Ads budget is $5,000. Am I on track, and where will the month end?
 ```
 
 Tools: `get_budget_pacing`
@@ -47,7 +47,7 @@ Tools: `run_account_audit`
 ## 6. Weekly read
 
 ```
-Show me the last 7 days by campaign, then by placement, and tell me which ad sets are pacing under budget.
+Show me the last 7 days of Meta by campaign, then by placement. My monthly budget is $5,000: am I on track?
 ```
 
 Tools: `get_fb_performance`, `get_fb_performance_by_placement`, `get_fb_budget_pacing`
@@ -55,7 +55,7 @@ Tools: `get_fb_performance`, `get_fb_performance_by_placement`, `get_fb_budget_p
 ## 7. Delivery issues
 
 ```
-Are any of my ads or ad sets stuck in review or limited? Tell me why.
+Are any of my Meta ads or ad sets stuck in review or limited? Tell me why.
 ```
 
 Tools: `get_delivery_issues`
@@ -79,9 +79,9 @@ Tools: `get_cross_platform_performance`
 ## 10. GA4 report
 
 ```
-Sessions and key events by source and medium, last 28 days.
+Show Google Analytics 4 sessions and key events by source and medium, last 28 days.
 ```
 
 Tools: `run_ga4_report`
 
-Tool names come from the PaidSync tool pages on paidsync.ai. `paidsync_context` returns the live catalog.
+`paidsync_context` returns the live catalog on the main address. Number 9 needs the main address; the others also work on their platform's own address.

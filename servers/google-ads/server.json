@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.paidsync/google-ads",
+  "title": "Google Ads by PaidSync.ai",
+  "description": "Read Google Ads reports, search terms and audits; create and edit campaigns, budgets, keywords, ads.",
+  "version": "1.0.0",
+  "websiteUrl": "https://paidsync.ai/google-ads-mcp",
+  "repository": {
+    "url": "https://github.com/PaidSync/google-ads-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.paidsync.ai/mcp/google-ads"
+    }
+  ]
+}
