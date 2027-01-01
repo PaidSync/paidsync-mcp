@@ -1,0 +1,15 @@
+{
+  "name": "paidsync-help",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local help server for the hosted PaidSync MCP server. It answers questions from this repository's files and never touches an ad account.",
+  "license": "MIT",
+  "type": "module",
+  "bin": "help-server/server.mjs",
+  "scripts": {
+    "start": "node help-server/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

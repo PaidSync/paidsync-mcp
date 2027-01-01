@@ -1,0 +1,8 @@
+About:
+PaidSync.ai connects Claude, ChatGPT, Gemini and other AI apps to 14 ad, tracking and analytics platforms, for reports and changes in plain words. Hosted MCP server, 770+ tools. Free plan, no card.
+
+Topics:
+advertising, paid-media, google-ads, meta-ads, linkedin-ads, tiktok-ads, microsoft-ads, bing-ads, snapchat-ads, reddit-ads, pinterest-ads, chatgpt-ads, openai-ads, search-console, mcp, mcp-server, model-context-protocol, claude, chatgpt, gemini-cli-extension
+
+Homepage:
+https://paidsync.ai?utm_source=github&utm_medium=repo&utm_campaign=paidsync-mcp

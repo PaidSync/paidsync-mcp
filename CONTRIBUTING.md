@@ -7,13 +7,12 @@ This repo documents the hosted PaidSync MCP service. The MCP server source code 
 - **New AI client integration example.** A new entry in `examples/` for an MCP-compatible AI client we do not cover yet.
 - **New prompt recipe.** A useful prompt for a specific workflow (cross-channel audit, conversion tracking setup, agency reporting). Add to `examples/prompts.md`.
 - **Documentation fix.** Typo, outdated info, clearer wording.
-- **Comparison row.** If you maintain a competing MCP server for ads and want to be added to the comparison table in the README, open a PR with your data.
 
 ## What is out of scope
 
 - Source code for the PaidSync MCP server. The server is a hosted managed service, not open source.
 - Pricing or plan changes. Pricing is set by the PaidSync team.
-- New tool requests. Use [the PaidSync feedback form](https://paidsync.ai/feedback) instead.
+- New tools as a pull request. Ask for one in [an issue](../../issues/new) or at support@paidsync.ai instead.
 
 ## How to contribute
 
@@ -26,6 +25,14 @@ This repo documents the hosted PaidSync MCP service. The MCP server source code 
    - A real-world scenario where the example or prompt applies
 5. We review weekly. Most PRs merge or get feedback within 7 days.
 
+## Registry entries
+
+The [MCP Registry](https://registry.modelcontextprotocol.io) entry for the main address is `server.json`. Six platform addresses have their own in `servers/<slug>/server.json`. A push to `main` that changes the main file publishes it. The platform entries stand under our domain name (`ai.paidsync/...`), and we publish them by hand with the key that proves the domain. A published version cannot be edited, so raise `version` with every change. Where a platform has its own repository, keep the `server.json` there identical.
+
+## Help server
+
+`help-server/server.mjs` is the same file in this repo and in the ten platform repos. It holds no facts of its own: it reads the README, `docs/`, `examples/` and `server.json` beside it. To correct an answer, correct the page. A change to the program goes into all of them.
+
 ## Style rules for prompts and docs
 
 - Use plain English. No SaaS jargon ("supercharge", "unleash", "game-changer").
@@ -36,7 +43,7 @@ This repo documents the hosted PaidSync MCP service. The MCP server source code 
 
 ## Code of conduct
 
-Be useful, be specific, be honest. If you maintain a competing MCP server, we welcome you in the comparison table. Disagreements about feature accuracy are resolved with screenshots and live tests, not arguments.
+Be useful, be specific, be honest. Disagreements about feature accuracy are resolved with screenshots and live tests, not arguments.
 
 ## License
 

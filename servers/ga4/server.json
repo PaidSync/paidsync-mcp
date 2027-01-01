@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.paidsync/google-analytics-ga4",
+  "title": "Google Analytics by PaidSync.ai",
+  "description": "Run Google Analytics 4 reports, check live traffic, and manage key events, audiences and settings.",
+  "version": "1.0.0",
+  "websiteUrl": "https://paidsync.ai/ga4-mcp",
+  "repository": {
+    "url": "https://github.com/PaidSync/google-analytics-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.paidsync.ai/mcp/ga4"
+    }
+  ]
+}

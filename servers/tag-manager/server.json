@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.paidsync/google-tag-manager-gtm",
+  "title": "Google Tag Manager by PaidSync.ai",
+  "description": "Read and audit Google Tag Manager containers, edit tags in a workspace, and publish with a preview.",
+  "version": "1.0.0",
+  "websiteUrl": "https://paidsync.ai/gtm-mcp",
+  "repository": {
+    "url": "https://github.com/PaidSync/google-tag-manager-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.paidsync.ai/mcp/tag-manager"
+    }
+  ]
+}
